@@ -1,226 +1,119 @@
-# How to Extract Wads for Lexicon (like a boss)
-_**Guide Prepared by cubebert, additions made by mifu**_
-
+# How to Extract Wads for Lexicon #
+_**Guide written by cubebert, additions made by mifu**_
 
 # About
-This is a casual, yet thorough guide to using the Lexicon Wad Extractor and how to implement mapsets
-in Lexicon. The Wad Extractor was created by Tribeam with some refinements done by me, and it is a
-powerful tool that allows megawads and many of their resources to be extracted in a neat and orderly
-fashion. Although it isn’t perfect and there are still a small amount of bugs in it, it can be a great tool
-for Lexicon development and it’s easy to use. There are several steps that need to be done to convert a
-mapset for use in Lexicon, but the method I use for extracting wads seems to be working out for the
-best, so we’ll be following them in this guide. You don’t have to follow this guide to a T or read
-through all of it, but this will allow you to learn more about the program and how to use it, as well as
-how to put mapsets in Lexicon.
+This is a detailed guide to using the Lexicon Wad Extractor and how to implement mapsets in Lexicon. The extractor was created by Tribeam with some refinements done by cubebert, and is a very handy tool that allows megawads and many of their resources to be extracted in a neat and orderly fashion. The extractor can handle mapsets that use custom textures, flats, sprites, and other assets; you can even replace actors in the mapset as needed to make it compatible with Lexicon. Extracting wads will take some time and patience, but the general rule is that the more complex the mapset is, the more effort will be needed to convert it for Lexicon. Following this guide will allow you to learn more about the program and how to use it.
 
-**NOTE:** _This guide was written under the assumption that the reader does this on a desktop computer_
-_running Windows. If you’re following this guide on a Linux or Mac computer, I can’t guarantee that_
-_the program will work since it was designed primarily for Windows. Perhaps in the future, the program_
-_can be rewritten to support those operating systems…_
+**NOTE:** This guide was written for Windows users, but the Lexicon team has provided a Linux and Mac version of the extractor. The steps listed to use the extractor may be slightly different for non-Windows users, most of the information in this guide should still be applicable.
 
-# Code Repos you need
-You will need to clone the following repos in order to go through the steps.
+# Tools needed
+First, you will need to clone the following repos in order to go through the steps. Note that before you get started, you should always make sure that the cloned repos are up to date.
 
-[The Lexicon Core Repo](https://github.com/Mythotic-Tinker-Station/lexicon)
+[Lexicon](https://github.com/Mythotic-Tinker-Station/lexicon)
 
-[Lexicon Base Map Pack](https://github.com/Mythotic-Tinker-Station/lexicon-base)
+[LexWadExtract](https://github.com/Mythotic-Tinker-Station/LexWadExtract)
 
-[Lexicon Slaughter Mapset Expansion Pack](https://github.com/Mythotic-Tinker-Station/lexicon-slaughter)
+You may also want to download SLADE3 and a text editor such as Notepad++ in case a mapset needs special attention to make it work with the extractor. DOOM2.wad is also needed, and it's recommended to use v1.9 instead of the later versions used in the Nerve Software or Nightdive re-releases.
 
-[Lexicon Single Map Expansion Pack](https://github.com/Mythotic-Tinker-Station/lexicon-singlemaps)
+[SLADE3](https://slade.mancubus.net/index.php?page=downloads)
 
-[LexWadExtract - The Extractor itself!](https://github.com/Mythotic-Tinker-Station/LexWadExtract)
-
-
-Depending on the type of map you would like to add, will determine what "Map Pack" you need to clone. It is also important to ensure that your copy of the repos are up to date before getting started.
+[Notepad++](https://notepad-plus-plus.org/download/)
 
 # The Steps
 
 ## Step 1: Setting up a desktop environment
-If you’re more familiar with a command line or already have a dedicated folder for the Wad Extractor,
-you can go ahead and skip the first part of the step. Otherwise, you may want to follow my method of
-organizing and setting up the tool. You’ll want to start by getting the extractor, which can generally be
-found on the Mythotic Tinker-Station’s GitHub page. After getting the tool, you’ll want to create a
-folder on an area that you can easily access; in my case, it’s the work folder I put on the root of my
-desktop. Name your folder “LexWadExtract”, and then extract the zipped file containing the tool into
-it; if the zipped file extracts into another folder, you’ll want to go ahead and move the contents in it into
-the folder you created.
+If you’re more familiar with a command line or already have a dedicated folder for the extractor, you can go ahead and skip the first part of the step. Otherwise, you can start by downloading the extractor and putting it in a folder you can easily access. Make sure that the folder is not the same one that you cloned it from. It's also recommended to create a new folder for putting your wads after extracting them, but it's not essential.
 
-Now, there is one thing you will need to do in order to make the extractor work, and that’s to copy
-DOOM2.wad into the Wad Extractor folder. The extractor will need the iwad in order to get the
-essential resources ready; I’d strongly recommend the 1.9 version of the iwad rather than the BFG
-Edition or the Unity versions. Optionally, you can create another folder with the Wad Extractor folder
-for the extracted mapsets and give it a name like “output” to represent the mapsets. If you did
-everything correctly, you should have something similar to this.
+You'll need to put DOOM2.wad and the mapsets you want to extract in the same folder you put the extractor in, but it's very important that you have explicit permission to add your mapsets to Lexicon. Generally, wads have readme files that say whether the user can use the wad's maps. If the wad wasn't licensed for re-use, then it shouldn't be used by the extractor. In this guide, the mapset Alien Vendetta will be used as an example wad; the download link for the wad will be linked below.
 
-![image](https://github.com/Mythotic-Tinker-Station/lexicon/assets/9428278/1f6aaec6-93d7-4791-a25b-5c0f8f1b560e)
+[Alien Vendetta](https://www.doomworld.com/idgames/?id=11790)
 
-## Step 2: Getting a mapset ready
-For this guide, we’ll be using the popular mapset Alien Vendetta as an example of how to extract a wad
-in this guide. It’s a good mapset to demonstrate the wad extractor as AV contains custom textures, flats,
-and sounds. First, you will need to get the wad if you haven’t already; we’ll be using the 2002 release
-that can be found on idgames: https://www.doomworld.com/idgames/?id=11790. Once you find
-av.wad, you will need to put the wad into the same folder as the wad extractor; you don’t need to worry
-about putting the other files into the folder. The folder should now look like the screenshot below.
+Once you get everything ready, you should have something like the example screenshot here.
 
-![image](https://github.com/Mythotic-Tinker-Station/lexicon/assets/9428278/85f359a2-e7df-45e0-a8b9-e21e2b40db4d)
+<img width="1182" height="605" alt="2026-05-15_071305" src="https://github.com/user-attachments/assets/42836510-8e10-4e06-894c-bcb02797810a" />
 
-**NOTE:** _The Lexicon Wad Extractor hasn’t been tested with pk3 files as of the writing of this guide._
-_Assuming that it doesn’t work out of the box, the pk3 file will have to be manually converted into a_
-_wad file, which could be difficult for some users depending on how much the pk3 file contains. If_
-_assistance is needed, you could ask Tribeam and me for assistance over at the Mythotic Tinker-_
-_Station’s Discord server._
+**NOTE:** As of the writing of this guide, the extractor doesn't work with PK3 files. PK3s will need to be manually converted into a wad file, which may difficult depending on how much the pk3 file contains. Some wads may also need modifications in order to fix problems after extraction, which can be done with SLADE3; make sure to back up your wads before modifying them.
 
-This may cover the majority of the wads that you can find, but some mapsets may require several wads
-to be merged together. For example, Hell Revealed 1 has its music in a different wad from the main
-one containing everything else in the mapset. In that event, SLADE can be used to combine the assets
-of the wads into a singular wad for the extractor to read. If you have an output folder like I do, I would
-recommend putting the wads you have into the root of that folder, so that you’ll have a location for
-your wads that’s easy to find.
+## Step 2: Using the extractor
+Before you use the extractor, you should use SLADE3 to check if your mapset contains custom assets that aren’t textures, flats, music, or graphic lumps, as well as any Dehacked files that modify actors. For Alien Vendetta, there are custom sounds used for the Icon of Sin and the Commander Keen enemy. Both of these are used in MAP30 of that mapset, where the Commander Keens are used for hellish ambiance near the start of the level and the IOS is given a more ominous sound before launching the spawn cubes.
 
-## Step 3: Using the extractor
-This is an important step to go over, so if you find yourself having difficulties with using the tool, make
-sure that you read this part. Before you run the extractor, you should check if your mapset contains
-custom assets that aren’t textures, flats, or graphic lumps, as well as seeing if the mapset uses Dehacked
-to modify any actors. In Alien Vendetta’s case, there are three custom sounds for the Icon of Sin and
-the Commander Keen enemy. Both of these are used in MAP30 of that mapset, where the Commander
-Keens are used for hellish ambiance near the start of the level and the IOS is given a more ominous
-sound before launching the spawn cubes.
+**NOTE:** Not all wads use the custom assets contained in them, as they could be unused for various reasons. You'll need to make sure that the assets are used in the mapset; anything that is unused can be ignored.
 
-**NOTE:** _Not all wads use the custom assets contained within them, as they could be unused for various_
-_reasons. You will need to make sure that the assets in question aren’t used as they could be placed in_
-_the mapset sparingly. If you find that whatever is on the wad isn’t used, then you can safely ignore it in_
-_this step._
+As mentioned before, the extractor can replace any specified actor in the wad's maps. For AV, the Commander Keen actor and the Icon of Sin's BossBrain actor will be replaced with DECORATE conversions, which will allow the unique sounds to play in Lexicon. To replace the actors in a wad, open actorlist.txt within the wad extractor folder; the text file should have comments explaining it works. For this guide, you'll need to make your text file look like this:
 
-The reason we’re checking for custom sounds, sprites, and other actors is because the extractor has the
-ability to replace any given actor in all of the maps within the wad, allowing for custom actors to be
-kept for the mapset once it gets implemented in Lexicon. It generally goes on a case-by-case basis, but
-for the purposes of Lexicon, we’ll be replacing most monsters that use Dehacked, Commander Keen or
-Icon of Sin enemies that have different sprites or sounds, decoration actors with custom sprites, or other
-actors that are used for special purposes in the wad. For AV, we’ll be replacing the Commander Keen
-because of its unique sounds, and since the IOS’s custom sounds is just the one from Doom 2 but
-pitched down, we can ignore that one for the purposes of this guide.
-To replace the actors in a wad, you must open actorlist.txt within the wad extractor folder. The text file
-should have some comments explaining the directions on how to use it for the extractor, but as a quick
-guide, you will need to write one thing id that should be replaced with another thing id. For our wad,
-we’ll do the following:
+`// Every line must have a thing id at the beginning of the line followed by a space, then another thing id to replace the first one.`<br/>
+`// For example, "3004 64" replaces every zombieman in the map with an Arch-vile. Look at https://zdoom.org/wiki/Standard_editor_numbers as a reference to what numbers belong to each actor.`<br/>
+`// This list should be used if a mapset has custom actors, with each of them being replaced by Lexicon's own spawners (128-227).`<br/>
+`72 128`<br/>
+`89 129`
 
-`// Every line must have a thing id at the beginning of the line followed by a space, then another thing id
-to replace the first one.
-// For example, "3004 64" replaces every zombieman in the map with an Arch-vile. Look at
-https://zdoom.org/wiki/Standard_editor_numbers as a reference to what numbers belong to each actor.
-// This list should be used if a mapset has custom actors, with each of them being replaced by Lexicon's
-own spawners (128-236).
-72 128`
+This will replace every actor in the wad with thing id 72 to a different actor with thing id 128, and every actor with thing id 89 to a new actor with thing id 129. Both of the changed actors belong to Lexicon's actor spawners, which handles custom actors for each mapset in Lexicon. When you have every actor that you want replaced, you can save the text file and move on to finally using the extractor, which can be run from Run.bat, Run.sh, or Run-Mac.sh depending on your platform of choice. When you start the program, you should have a window that looks like this:
 
-This causes all of the actors in the wad with an id of 72 to have a changed id of 128. In other words,
-this will replace every Commander Keen in Alien Vendetta to an actor with an id of 128, which is one
-of Lexicon’s actor spawners. The details behind how the spawners work isn’t important, but the code
-for them can be read in the repository if desired. Once you save the text file, you are finally ready to
-use the extractor, which can be launched from run.bat. When you start the program, you should have a
-window that looks like this:
+<img width="979" height="512" alt="2026-05-15_073530" src="https://github.com/user-attachments/assets/a062f2a1-03fa-44b9-a128-596c699a2509" />
 
-![image](https://github.com/Mythotic-Tinker-Station/lexicon/assets/9428278/bb1dc8f5-aefe-4a5e-96c7-b82a6e1273cf)
+The extractor's first prompt is for the mapset acronym, which is important to choose since only 4 characters can be entered. Alien Vendetta's acronym will be ALVD and should be entered as such into the prompt. Next, you'll get a second prompt asking for a sprite acronym.
 
-The program’s first prompt is for the mapset acronym, which will be important to choose since only 4
-characters can be entered for the acronym. As it explains in the window, any input less than 4
-characters will cause an error, and anything more than that will be cut off. There are different ways of
-abbreviating Alien Vendetta with 4 characters, but I find that “ALVD” fits it perfectly. After you enter
-the acronym, you’ll get a second prompt for the sprite acronym.
+<img width="979" height="512" alt="2026-05-15_073809" src="https://github.com/user-attachments/assets/a43a006e-3149-4fc9-8163-593490827897" />
 
-![image](https://github.com/Mythotic-Tinker-Station/lexicon/assets/9428278/8c1092ea-e189-4d2d-86ac-bcbc5b660bb6)
+The sprite acronym uses 2 characters, but for the purposes of this guide, we'll use LX. Afterwards, a third prompt will ask you if you want to enable actor replacement.
 
-This time, the acronym uses 2 characters, so it’ll be even more limited. Because Alien Vendetta doesn’t
-have custom sprites, you won’t need to worry about picking a good abbreviation, but because of how
-the program works, you still need to input something that has 2 characters. Next, you will get a third
-prompt asking if you want to enable actor replacement.
+<img width="979" height="512" alt="2026-05-15_074014" src="https://github.com/user-attachments/assets/3dfe5028-4474-45d3-bdb8-44b70d41829f" />
 
-![image](https://github.com/Mythotic-Tinker-Station/lexicon/assets/9428278/8e588bac-fdf1-4ad5-8788-07dafb9691a6)
+Any mapsets that don't have custom actors can have this feature disabled by typing N, but Alien Vendetta requires it, so type Y into the prompt. The fourth and fifth prompts will ask you for the mapset and iwad's filename respectively, including both the name and the file extension. For this guide, you'll want to type AV.WAD and doom2.wad for each of the two prompts. Finally, you'll get the last prompt asking you for the logging verbosity for the extractor. It's recommended to set it to at least 1 in case there are issues with extraction or you encounter any issues in the mapset. If you did everything correctly, you will have this for your extractor:
 
-In any mapset that doesn’t use custom assets for the actors, this can be disabled by inputting N or any
-other setting, but since we’ve already determined that Alien Vendetta should have actor replacement
-enabled, we’ll input Y. Before you confirm your decision, make sure that actorlist.txt lists the correct
-ids and that the right mapset is being done for actor replacement.
+<img width="979" height="512" alt="2026-05-15_074557" src="https://github.com/user-attachments/assets/bfd4688b-6395-483e-bb95-1dd262dbeca9" />
 
-The fourth prompt from the program asks for the wad filename, which will include both the name and
-the file extension. In our case, we’ll input “av.wad” so that the extractor can find it. The fifth and last
-prompt is for determining the verbosity of the output logs for the extractor. I would recommend
-inputting 2 or 3, depending on how large the mapset you want to extract is. If any errors are found
-within the extractor or if there is something wrong with how the mapset was processed, the logs can be
-sent to the Lexicon crew, and they can find out what the problem is.
+**NOTE:** The extractor logs will be put in the logs file, which will be created after your first mapset is extracted. The logs will have everything outputted by the extractor, and should be used for debugging and troubleshooting.
 
-![image](https://github.com/Mythotic-Tinker-Station/lexicon/assets/9428278/79658251-f80c-49ea-b2e1-f61c3e64fcc4)
+The extractor will begin the process, and once everything is complete, a pk3 folder will be created, which contains everything extracted in the mapset. If you created a folder for extracted wads, you can rename the pk3 folder to the mapset's acronym and put it in that folder.
 
-The program should then begin extracting the mapsets. It will create another window, but don’t panic,
-it’s perfectly safe and normal. After it’s complete, the windows should disappear and the wad extractor
-folder should now have two new folders, one called “pk3” and another called “logs”.
+Merging the pk3 folder into Lexicon and defining the mapset goes beyond the guide's scope, but you can look at the base pack for reference on how the mapset is structured and added for selection within Lexicon. This includes the DECORATE and mapinfo lumps and other files not covered by this guide. If you want to contribute to Lexicon and want additional information on how to add mapsets, contact the Mythotic Tinker-Station through their [discord server](https://discord.gg/mwFZvHe).
 
-![image](https://github.com/Mythotic-Tinker-Station/lexicon/assets/9428278/b2ac5fcf-64ce-489e-844a-7bddcb9850ac)
+# Actor Replacement Guidelines
+In order to figure out what actors to replace, you'll need to know what ids belong to which actor. The link below lists the editor numbers for actors in the ZDoom family of source ports.
 
-## Step 4: Putting the mapset in Lexicon
-The pk3 folder that was created contains everything that the program extracted. The folder should
-contain multiple folders and a few text files, and the files within those folders should have the mapset
-abbreviation in their filename.
+[Actor ids](https://zdoom.org/wiki/Standard_editor_numbers)
 
-![image](https://github.com/Mythotic-Tinker-Station/lexicon/assets/9428278/7336d968-da13-437a-a840-fd3aa2af6e48)
+## What Actors to Replace
 
-What I would do after this is copy the pk3 folder to the output folder, then rename the pk3 folder to the
-mapset acronym that you’ve inputted. This allows me to quickly find the extracted mapset without
-having to use the program again unless there’s something that went wrong during the extraction
-process. The next step is to move the extracted assets over to the Lexicon map pack. The Lexicon base
-mapset is the perfect fit for Alien Vendetta, so we’ll need to open the lexicon-base pk3 folder. The pk3
-folder may look different because the screenshot was taken during the writing of this guide, but it
-should look similar to this:
+### Monsters
 
-![image](https://github.com/Mythotic-Tinker-Station/lexicon/assets/9428278/a61a7488-4cad-4c41-b175-01d04132b67b)
+* DeadLostSoul (23)
+* CommanderKeen (72)
+* WolfensteinSS (84)
+* BossBrain (88)
+* StealthBaron (9052)
 
-The folders in the mapset you’ve extracted will need to be copied over to the folders in lexicon-base,
-and the text files will have to be merged manually if there’s something within them. For Alien
-Vendetta, animdefs.txt and sndinfo.txt will need to be merged, but not all mapsets may use them. For
-example, this is what animdefs.txt should look like when it’s merged with the extracted file:
+### Weapons
 
-![image](https://github.com/Mythotic-Tinker-Station/lexicon/assets/9428278/d81023ac-9c93-4305-865a-aa63eee607a8)
+* Chainsaw (2005)
+* BFG9000 (2006)
 
-After copying the folders and merging the files, there are other files that will need to be copied over
-from the wad; this includes the graphics lumps for the intermission screen and level names and any
-music files. This may take a bit of time, so I would refer to any mapsets within lexicon-base as a guide
-on how to sort and organize the assets not extracted by the program. For this part of the step, SLADE
-will be your best friend again, although if there aren’t any custom graphic lumps or music, this can be
-skipped.
+### Items
 
-_“D_<acronym>XX” → Music lump (XX is the map number of the wad)_
+* Medikit (2011)
+* Allmap (2026)
 
-_“<acronym>INT” → Intermission screen_
+### Powerups
 
-_“<acronymVXX>” → Level name lump (XX correlates to the level name lump number in the wad)_
+* InvulnerabilitySphere (2022)
+* Berserk (2023)
 
-## Step 5: Testing the mapset
-After doing all that work, we’re ready to test the mapset and see how it handles in-game, but we’ll need
-to compile the Lexicon map pack first using Compile.bat. Lexicon-base has the compiler next to the
-pk3 folder, so run that first and wait for it to finish doing its job. Afterwards, you can run it using your
-chosen method of running Doom mods on Zandronum or GZDoom, but make sure that you load the
-main Lexicon file first. If you’re like me and prefer using a frontend such as ZDL, you’ll want to put
-the files in this load order:
+## Connected Actors
+Some actors re-use assets and sounds, which may need to be accounted for depending on the mapset. These lists should provide a helpful guide on what actors need to be replaced and modified if any one of them have changes either through sounds or Dehacked. Some actors, like the pistol or stealth monsters, might not need to be replaced depending on the mapset's format or structure. Not all cases are listed, but extensive testing should help out in finding what actors are connected.
 
-* Lexicon.pk3
-* Lexicon-Base.pk3
+* Shotgun (2001)
+* Shotgun Guy (9)
+* Stealth Shotgun Guy (9060)
+* Chaingun Guy (65)
+* Stealth Chaingun Guy (9054)
+* Wolfenstein SS (84)
+* Spider Mastermind (7)
+* Shotgun Marine (9104)
 
-When you boot up the game, you should warp to the mapset that you’ve added. This can be done by
-going to the console and typing “map <acronym>01”, which will put you in the first map of the
-mapset. Depending on how thorough you want to be or how much time you have, you could play
-through the entire mapset and look for any oddities not present in the wad, but for this guide, we’ll
-warp to the last level to check our custom actors. I didn’t cover this in our guide, but the custom actor
-can easily be created and defined in the map pack we’ve compiled, so you can look at the decorate
-folder for examples on how custom actors should be written.
-
-When you go to the last level of Alien Vendetta, you’ll want to pay attention to an area near your
-starting location, where the screenshot below is. This should be where the custom actor is located, and
-if you hear a low-pitched groan, that’s a sign that the actor successfully spawned where it should. From
-there, you can either play the rest of the map to check for any extractor-related errors, or quit the game
-and do whatever it is you need to do like create a pull request for the mapset to be included in the map
-pack’s GitHub repository.
-
-![image](https://github.com/Mythotic-Tinker-Station/lexicon/assets/9428278/000d83c0-e692-4dfe-802d-ca117a7ae157)
-
-
-
+* Pistol (5010)
+* Chaingun (2002)
+* Zombieman (3004)
+* Stealth Zombieman (9061)
+* Pistol Marine (9105)
+* Chaingun Marine (9107)
